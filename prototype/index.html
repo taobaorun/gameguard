@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d36">
+  <title>青芽守护 · 鸿蒙版设计原型</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reminder.css">
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19 4c-10-1-16 3-13 10s15 6 13-10Z"/><path d="M5 21c1-7 4-10 10-13"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <div class="workspace">
+    <aside class="presentation">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span> 青芽守护 <span class="version">v0.1</span></div>
+      <div class="eyebrow">GAMEGUARD / HARMONYOS CONCEPT</div>
+      <h1>留一点时间，<br>给屏幕外的世界<span>。</span></h1>
+      <p class="intro">不是偷偷监视，而是一起建立边界。<br>让每一次使用，都有清晰的约定。</p>
+      <div class="design-points">
+        <div><span>01</span><p><strong>适度，而非一刀切</strong><small>游戏限时，学习与关键功能保留。</small></p></div>
+        <div><span>02</span><p><strong>重要设置，家长做主</strong><small>审批、加时和解除管理均需认证。</small></p></div>
+        <div><span>03</span><p><strong>能做到的，才显示生效</strong><small>系统管控以正式授权与真机验证为前提。</small></p></div>
+      </div>
+      <section class="demo-controls" aria-label="原型演示控制">
+        <div class="control-label">交互原型 · 非真实设备管理</div>
+        <div class="segmented" aria-label="选择演示视角">
+          <button type="button" data-role="parent" aria-pressed="true">家长视角</button>
+          <button type="button" data-role="child" aria-pressed="false">孩子视角</button>
+        </div>
+        <label class="mode-label" for="demoMode">模拟权限条件</label>
+        <select id="demoMode"><option value="managed">受管模式 · 仅模拟</option><option value="regular">普通模式 · 无强制管控</option></select>
+        <button type="button" class="button reminder-preview-button full" data-action="preview-reminder">✦ 体验「别墅愿望」全屏提醒</button>
+        <p>演示家长密码 <code>246810</code>。数据仅在内存中，刷新重置。本网页不会读取或控制你的设备。</p>
+      </section>
+      <div class="presentation-footer">产品设计 / 交互验证 <span>让守护保持透明</span></div>
+    </aside>
+    <section class="device-area" aria-label="手机界面预览">
+      <div class="device">
+        <div class="status-bar"><span id="statusTime">19:08</span><span class="camera"></span><span aria-label="模拟信号与电量">▮▮▮ &nbsp; ▰</span></div>
+        <div class="prototype-ribbon">设计原型 · 所有管控与数据均为模拟</div>
+        <div id="app"></div>
+        <section id="reminderOverlay" class="reminder-overlay" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" aria-describedby="reminderMessage reminderReason" hidden></section>
+        <div class="home-indicator"></div>
+      </div>
+      <p class="device-caption">HarmonyOS 原生版设计概念 · 网页演示</p>
+    </section>
+  </div>
+  <dialog id="authDialog" aria-labelledby="authTitle" aria-describedby="authDescription">
+    <form id="authForm">
+      <span class="dialog-icon"><svg class="icon"><use href="#i-lock"/></svg></span>
+      <h2 id="authTitle">需要家长确认</h2>
+      <p id="authDescription"></p>
+      <label for="parentPin">演示家长密码</label>
+      <input id="parentPin" type="password" inputmode="numeric" autocomplete="off" required maxlength="32" placeholder="请输入演示密码" aria-describedby="authError authHint">
+      <p id="authError" class="error" aria-live="polite"></p>
+      <p id="authHint" class="hint">原型密码：246810，仅演示操作确认，不是真实认证。</p>
+      <div class="dialog-actions"><button type="button" id="cancelAuth" class="button secondary">取消</button><button type="submit" class="button primary">确认操作</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
