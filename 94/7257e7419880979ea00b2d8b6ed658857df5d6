@@ -1,0 +1,48 @@
+.gitignore
+  h_be14af672faddc 1-9
+README.md
+  h_be14af672faddc 1-68
+docs/anti-tamper-decision.md
+  h_be14af672faddc 1-194
+docs/delivery-notes.md
+  h_be14af672faddc 1-72
+docs/device-gar-an00.md
+  h_be14af672faddc 1-139
+docs/harmonyos-feasibility.md
+  h_be14af672faddc 1-111
+docs/v0.1-design.md
+  h_be14af672faddc 1-212
+docs/wish-reminder.md
+  h_be14af672faddc 1-78
+package.json
+  h_be14af672faddc 1-11
+prototype/app.mjs
+  h_be14af672faddc 1-322
+prototype/index.html
+  h_be14af672faddc 1-75
+prototype/model.mjs
+  h_be14af672faddc 1-80
+prototype/reminder.css
+  h_be14af672faddc 1-48
+prototype/reminder.mjs
+  h_be14af672faddc 1-93
+prototype/styles.css
+  h_be14af672faddc 1-4
+tests/model.test.mjs
+  h_be14af672faddc 1-98
+tests/test_inspect_device.py
+  h_be14af672faddc 1-74
+tools/inspect_device.py
+  h_be14af672faddc 1-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "947257e7419880979ea00b2d8b6ed658857df5d6",
+  "prompts": {},
+  "humans": {
+    "h_be14af672faddc": {
+      "author": "yuanxuan <wt150181@antgroup.com>"
+    }
+  }
+}
